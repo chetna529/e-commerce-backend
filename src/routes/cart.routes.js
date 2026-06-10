@@ -1,0 +1,53 @@
+const express =
+ require('express');
+
+const router =
+ express.Router();
+
+const authenticate =
+ require('../middleware/auth.middleware');
+
+const {
+
+ addToCart,
+
+ getCart,
+
+ updateCartItem,
+
+ removeCartItem,
+
+ clearCart
+
+} = require(
+ '../controllers/cart.controller'
+);
+
+router.use(authenticate);
+
+router.post(
+ '/items',
+ addToCart
+);
+
+router.get(
+ '/',
+ getCart
+);
+
+router.put(
+ '/items/:id',
+ updateCartItem
+);
+
+router.delete(
+ '/items/:id',
+ removeCartItem
+);
+
+router.delete(
+ '/',
+ clearCart
+);
+
+module.exports = router;
